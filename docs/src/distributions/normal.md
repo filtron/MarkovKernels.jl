@@ -35,13 +35,13 @@ Normal(μ::AbstractVector, Σ)
 ### Methods
 
 ```@docs
-dim(::Normal)
-mean(::Normal)
-cov(::Normal)
-covparam(::Normal)
-var(::AbstractNormal)
-std(::AbstractNormal)
-residual(N::AbstractNormal, x::AbstractVector)
-entropy(::AbstractNormal)
-kldivergence(N1::AbstractNormal, N2::AbstractNormal)
+dim(d::AbstractNormal)
+mean(d::AbstractNormal)
+cov(d::AbstractNormal)
+covparam(N::AbstractNormal)
+var(d::AbstractNormal)
+std(d::AbstractNormal)
+residual(d::AbstractNormal, x::AbstractVector)
+entropy(d::AbstractNormal)
+kldivergence(d1::AbstractNormal, d2::AbstractNormal)
 ```
