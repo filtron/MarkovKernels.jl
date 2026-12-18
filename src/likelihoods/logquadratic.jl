@@ -3,7 +3,7 @@
 
 Type for representing log-quadratic likelihoods.
 """
-struct LogQuadraticLikelihood{A,B,C} <: AbstractLikelihood
+mutable struct LogQuadraticLikelihood{A,B,C} <: AbstractLikelihood
     logconst::A
     y::B
     C::C

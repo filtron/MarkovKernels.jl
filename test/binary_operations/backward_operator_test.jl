@@ -92,6 +92,23 @@
                 ll = log(Lnew, x0)
 
                 @test ll ≈ llgt
+
+                if L.K isa AffineHomoskedasticNormalKernel && L.y isa AbstractArray
+                    Lq = LogQuadraticLikelihood(L)
+                    Lqexpected = backward_operator(Lq, K)
+                    hout = LogQuadraticLikelihood(
+                        zero(Lqexpected.logconst),
+                        similar(Lqexpected.y),
+                        similar(Lqexpected.C),
+                    )
+                    ybuf, Cbuf = hout.y, hout.C
+                    @test backward_operator!(hout, Lq, K) === hout
+                    @test hout.y === ybuf
+                    @test hout.C === Cbuf
+                    @test hout.logconst ≈ Lqexpected.logconst
+                    @test hout.y ≈ Lqexpected.y
+                    @test hout.C ≈ Lqexpected.C
+                end
             end
 
             L = FlatLikelihood()
